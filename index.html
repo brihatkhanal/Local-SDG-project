@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrihatWaterSupply — SDG 6 Local Water Supply</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav id="navbar" aria-label="Main navigation">
+      <div id="logo">
+        <a href="#home" aria-label="BrihatWaterSupply Home">💧 BrihatWaterSupply</a>
+      </div>
+
+      <ul id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#history-section">Past 15 Days</a></li>
+        <li><a href="#explorer-section">Explore Data</a></li>
+        <li><a href="#add-record-section">Report Data</a></li>
+        <li><a href="#about">SDG 6</a></li>
+        <li><button id="theme-toggle" type="button" aria-pressed="false">🌙 Dark</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="home" aria-labelledby="home-heading">
+      <h1 id="home-heading">Local Water Supply Tracker — Butwal</h1>
+      <p class="subtitle">Track water supply days, hours and tanker prices per tole for SDG 6 (Clean Water and Sanitation). Search a tole to see yesterday, today, tomorrow, and the past 15 days.</p>
+
+      <div id="search-container">
+        <div class="input-group">
+          <label for="tole-input">Tole / Area</label>
+          <input type="text" id="tole-input" placeholder="e.g. Baneshwor" list="tole-suggestions">
+          <datalist id="tole-suggestions">
+            <option value="Baneshwor"></option>
+            <option value="Koteshwor"></option>
+            <option value="Chabahil"></option>
+          </datalist>
+        </div>
+
+        <button id="search-btn" type="button">Search Tole</button>
+        <button id="my-location-btn" type="button" class="btn-outline">📍 Use My Location</button>
+      </div>
+
+      <fieldset id="unit-switch">
+        <legend class="sr-only">Time format</legend>
+        <label><input type="radio" name="timefmt" value="12" checked> 12-hour</label>
+        <label><input type="radio" name="timefmt" value="24"> 24-hour</label>
+      </fieldset>
+
+      <p id="message" role="status" aria-live="polite"></p>
+
+      <div id="recent-searches">
+        <h2>Recent Searches</h2>
+        <ul id="recent-list"></ul>
+      </div>
+    </section>
+
+    <section id="report-section" aria-labelledby="report-title">
+      <h2 id="report-title">3-Day Water Supply for: <span id="searched-place">---</span></h2>
+
+      <div id="cards-container">
+        <article class="card" id="card-yesterday">
+          <h3>Yesterday</h3>
+          <p class="date">Date: --</p>
+          <p class="icon" aria-hidden="true">💧</p>
+          <p class="status">Supply: --</p>
+          <p class="time">Time: --</p>
+          <p class="hours">Duration: -- h</p>
+          <p class="pressure">Pressure: --</p>
+          <p class="quality">Quality: --</p>
+          <p class="tanker">Tanker: --</p>
+        </article>
+
+        <article class="card card-featured" id="card-today">
+          <h3>Today</h3>
+          <p class="date">Date: --</p>
+          <p class="icon" aria-hidden="true">💧</p>
+          <p class="status">Supply: --</p>
+          <p class="time">Time: --</p>
+          <p class="hours">Duration: -- h</p>
+          <p class="pressure">Pressure: --</p>
+          <p class="quality">Quality: --</p>
+          <p class="tanker">Tanker: --</p>
+        </article>
+
+        <article class="card" id="card-tomorrow">
+          <h3>Tomorrow</h3>
+          <p class="date">Date: --</p>
+          <p class="icon" aria-hidden="true">💧</p>
+          <p class="status">Supply: --</p>
+          <p class="time">Time: --</p>
+          <p class="hours">Duration: -- h</p>
+          <p class="pressure">Pressure: --</p>
+          <p class="quality">Quality: --</p>
+          <p class="tanker">Tanker: --</p>
+        </article>
+      </div>
+
+      <aside id="tip-box" aria-label="Tip of the day">
+        <h3>💡 Tip of the Day</h3>
+        <p id="tip-text">Search a tole to get a water tip.</p>
+      </aside>
+    </section>
+
+    <section id="history-section" aria-labelledby="history-title">
+      <h2 id="history-title">Past 15 Days Water Supply: <span id="history-place">---</span></h2>
+      <p id="history-subtitle" class="subtitle">Select a past date to view its supply record.</p>
+
+      <div class="summary-grid" aria-label="15-day summary statistics">
+        <div class="summary-card">
+          <span class="summary-label">Supply Days</span>
+          <span class="summary-value" id="supply-days">--</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Avg Hours / Supply Day</span>
+          <span class="summary-value" id="avg-hours">--</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Avg Tanker Price</span>
+          <span class="summary-value" id="avg-tanker">--</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Poor Quality Days</span>
+          <span class="summary-value" id="poor-days">--</span>
+        </div>
+      </div>
+
+      <div id="history-controls">
+        <button id="prev-date-btn" type="button">◀ Prev Day</button>
+        <div class="inline-field">
+          <label for="history-date-input" class="sr-only">Choose a past date</label>
+          <input type="date" id="history-date-input">
+        </div>
+        <button id="next-date-btn" type="button">Next Day ▶</button>
+      </div>
+
+      <div id="history-card-wrapper">
+        <article class="card card-featured" id="card-history">
+          <h3 id="history-card-heading">Selected Day</h3>
+          <p class="date">Date: --</p>
+          <p class="icon" aria-hidden="true">📅</p>
+          <p class="status">Supply: --</p>
+          <p class="time">Time: --</p>
+          <p class="hours">Duration: -- h</p>
+          <p class="pressure">Pressure: --</p>
+          <p class="quality">Quality: --</p>
+          <p class="tanker">Tanker: --</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="explorer-section" aria-labelledby="explorer-title">
+      <h2 id="explorer-title">Explore All Water Records</h2>
+      <p class="subtitle">Filter by tole, supply status or water quality, search by text, sort by date, hours or tanker price, and bookmark favourite days.</p>
+
+      <div id="explorer-controls">
+        <div class="control-item">
+          <label for="filter-search">Search records</label>
+          <input type="search" id="filter-search" placeholder="Search tole, date, quality...">
+        </div>
+
+        <div class="control-item">
+          <label for="filter-tole">Tole</label>
+          <select id="filter-tole">
+            <option value="all">All Toles</option>
+          </select>
+        </div>
+
+        <div class="control-item">
+          <label for="filter-supply">Supply</label>
+          <select id="filter-supply">
+            <option value="all">All Days</option>
+            <option value="yes">Supplied</option>
+            <option value="no">No supply</option>
+          </select>
+        </div>
+
+        <div class="control-item">
+          <label for="filter-quality">Quality</label>
+          <select id="filter-quality">
+            <option value="all">All Qualities</option>
+          </select>
+        </div>
+
+        <div class="control-item">
+          <label for="sort-by">Sort by</label>
+          <select id="sort-by">
+            <option value="date-desc">Date: Newest first</option>
+            <option value="date-asc">Date: Oldest first</option>
+            <option value="hours-desc">Supply Hours: High to Low</option>
+            <option value="hours-asc">Supply Hours: Low to High</option>
+            <option value="tankerPrice-desc">Tanker Price: High to Low</option>
+            <option value="tankerPrice-asc">Tanker Price: Low to High</option>
+          </select>
+        </div>
+
+        <div class="control-actions">
+          <button id="fav-filter-btn" type="button" class="btn-outline" aria-pressed="false">☆ Favourites Only</button>
+          <button id="copy-link-btn" type="button" class="btn-outline">🔗 Share View</button>
+        </div>
+      </div>
+
+      <div class="summary-grid" id="explorer-summary" aria-live="polite">
+        <div class="summary-card">
+          <span class="summary-label">Records Shown</span>
+          <span class="summary-value" id="exp-count">0</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Days With Supply</span>
+          <span class="summary-value" id="exp-supply-days">0</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Avg Hours / Supply Day</span>
+          <span class="summary-value" id="exp-avg-hours">--</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Saved Favourites</span>
+          <span class="summary-value" id="exp-fav-count">0</span>
+        </div>
+      </div>
+
+      <div id="records-grid"></div>
+      <p id="records-empty" class="empty-message" hidden>No water records match your current search or filter.</p>
+    </section>
+
+    <section id="add-record-section" aria-labelledby="add-record-title">
+      <h2 id="add-record-title">Report a New Water Observation</h2>
+      <p class="subtitle">Add a real daily record you observed in your tole. Saved records are stored in your browser's localStorage.</p>
+
+      <form id="record-form" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="form-tole">Tole / Area <span class="req">*</span></label>
+            <input type="text" id="form-tole" name="tole" required placeholder="e.g. Baneshwor" list="tole-suggestions">
+            <span class="error-msg" id="err-tole" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="form-date">Date <span class="req">*</span></label>
+            <input type="date" id="form-date" name="date" required>
+            <span class="error-msg" id="err-date" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="form-supplied">Water supplied? <span class="req">*</span></label>
+            <select id="form-supplied" name="supplied" required>
+              <option value="">-- Choose --</option>
+              <option value="yes">Yes, supply came</option>
+              <option value="no">No supply</option>
+            </select>
+            <span class="error-msg" id="err-supplied" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="form-start">Start time</label>
+            <input type="time" id="form-start" name="startTime">
+            <span class="error-msg" id="err-startTime" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="form-hours">Duration (hours)</label>
+            <input type="number" id="form-hours" name="hours" min="0" max="24" step="0.25" placeholder="e.g. 2">
+            <span class="error-msg" id="err-hours" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="form-pressure">Pressure</label>
+            <select id="form-pressure" name="pressure">
+              <option value="">-- Choose pressure --</option>
+              <option value="Good">Good</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <span class="error-msg" id="err-pressure" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="form-quality">Water quality</label>
+            <select id="form-quality" name="quality">
+              <option value="">-- Choose quality --</option>
+              <option value="Clear">Clear</option>
+              <option value="Slightly cloudy">Slightly cloudy</option>
+              <option value="Muddy">Muddy</option>
+            </select>
+            <span class="error-msg" id="err-quality" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="form-tanker">Tanker price (Rs, 6,000 L)</label>
+            <input type="number" id="form-tanker" name="tankerPrice" min="0" step="50" placeholder="leave blank if none bought">
+            <span class="error-msg" id="err-tankerPrice" role="alert"></span>
+          </div>
+        </div>
+
+        <button type="submit">Save Observation</button>
+        <p id="form-success" class="success-msg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About SDG 6: Clean Water and Sanitation</h2>
+      <p>
+        Sustainable Development Goal 6 aims to ensure availability and sustainable management of water and
+        sanitation for all. In Butwal Valley, many households receive piped water only on certain days and
+        for a few hours at a time, and buy tanker water when the supply fails.
+      </p>
+      <p>
+        Recording when water arrives, how long it lasts, how it looks and what tankers cost helps a community see
+        how reliable its supply really is and how much extra households pay to fill the gap.
+      </p>
+      <p class="data-note">
+        <em>Note: The bundled records in <code>data.json</code> are generated sample data for demonstration only.
+        Replace them with your own real observations for your own tole before final submission.</em>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 BrihatWaterSupply — BIT60124 Web Technology Assignment 1 (SDG 6)</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
